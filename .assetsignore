@@ -1,3 +1,8 @@
-.assetsignore
+/.assetsignore
 README.md
 wrangler.jsonc
+/blogs
+/scripts
+/.github
+/package.json
+/package-lock.json
