@@ -2,6 +2,8 @@ name: Build Blog
 
 on:
   push:
+    branches:
+      - main
     paths:
       - 'blogs/**'
       - 'scripts/**'
@@ -15,15 +17,22 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
+      - name: Checkout repository
+        uses: actions/checkout@v5
         with:
-          node-version: 20
+          ref: main
+          fetch-depth: 1
 
-      - run: npm install marked
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
 
-      - run: node scripts/build-blog.mjs
+      - name: Install marked
+        run: npm install marked
+
+      - name: Build blog
+        run: node scripts/build-blog.mjs
 
       - name: Commit generated blog
         run: |
@@ -32,5 +41,5 @@ jobs:
           git add blog
           if ! git diff --cached --quiet; then
             git commit -m "build blog"
-            git push
+            git push origin HEAD:main
           fi
