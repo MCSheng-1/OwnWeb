@@ -2,7 +2,7 @@
 
 My personal homepage, built with HTML + CSS + JavaScript, deployed via Cloudflare Workers Static Assets, and connected to a custom domain.
 
-- 🌐 Live Site: [mcsheng.dpdns.org (Recommended)](https://mcsheng.dpdns.org/)
+- 🌐 Live Site: [https://mcsheng.dpdns.org/(Recommended)](https://mcsheng.dpdns.org/)
 - ⚡ Workers URL: https://ownweb.mcsheng.workers.dev/
 - 🐱 GitHub Pages URL: https://mcsheng-1.github.io/OwnWeb/
 - 📦 Repository: https://github.com/MCSheng-1/OwnWeb
