@@ -107,12 +107,6 @@
             flex-wrap: wrap;
         }
 
-        .toolbar-left {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
         .toolbar-right {
             display: flex;
             align-items: center;
@@ -163,22 +157,92 @@
             outline: 2px solid var(--link);
             outline-offset: 2px;
         }
+
+        .work-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.25rem;
+            margin: 1rem 0;
+            background: var(--btn-bg);
+            border: 1px solid var(--btn-border);
+            border-radius: 10px;
+            color: var(--btn-text);
+            text-decoration: none;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+
+        .work-card:hover {
+            background: var(--btn-hover);
+            border-color: var(--link);
+            color: var(--btn-text);
+        }
+
+        .work-card:focus-visible {
+            outline: 2px solid var(--link);
+            outline-offset: 2px;
+        }
+
+        .work-icon {
+            font-size: 1.75rem;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .work-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .work-name {
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .work-desc {
+            color: var(--muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .work-arrow {
+            color: var(--link);
+            font-size: 1.25rem;
+            flex-shrink: 0;
+            transition: transform 0.15s ease;
+        }
+
+        .work-card:hover .work-arrow {
+            transform: translateX(3px);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .work-card,
+            .work-arrow {
+                transition: none;
+            }
+
+            .work-card:hover .work-arrow {
+                transform: none;
+            }
+        }
     </style>
 </head>
 <body>
     <div class="toolbar">
-        <div class="toolbar-left">
-            <a class="github-link"
-               href="https://github.com/MCSheng-1/my_Cloudflare_pages"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="GitHub Repository"
-               title="GitHub Repository">
-                <svg viewBox="0 0 16 16" aria-hidden="true">
-                    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
-                </svg>
-            </a>
-        </div>
+        <a class="github-link"
+           href="https://github.com/MCSheng-1/my_Cloudflare_pages"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="GitHub Repository"
+           title="GitHub Repository">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+            </svg>
+        </a>
 
         <div class="toolbar-right">
             <button id="langBtn" type="button" aria-label="Switch language">中文</button>
@@ -236,7 +300,30 @@
 
     <hr>
 
+    <h2 data-i18n="worksTitle">🚀 My Works</h2>
+    <a class="work-card"
+       href="https://mcsheng-1.github.io/cppGame/"
+       target="_blank"
+       rel="noopener noreferrer">
+        <span class="work-icon" aria-hidden="true">🎮</span>
+        <span class="work-info">
+            <strong class="work-name">cppGame</strong>
+            <span class="work-desc" data-i18n="worksCppGameDesc">An OIer-made C++ console game collection — Dou Dizhu, Chinese Chess and Minesweeper, built with pure Win32 API and zero dependencies.</span>
+        </span>
+        <span class="work-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <hr>
+
     <h2 data-i18n="whereTitle">🌐 Where to Find Me</h2>
+
+    <h3 data-i18n="blogTitle">✍️ Blog</h3>
+    <p>
+        <a href="https://www.cnblogs.com/mcsheng">
+            <img src="https://img.shields.io/badge/Cnblogs-0066cc?style=for-the-badge&logo=cnblogs&logoColor=white"
+                 alt="Cnblogs">
+        </a>
+    </p>
 
     <h3 data-i18n="ojTitle">🏆 Online Judges</h3>
     <p>
@@ -306,7 +393,10 @@
                 nativeLabel: "Native language:",
                 badgeNativeAlt: "Simplified Chinese",
                 languagesLabel: "Languages I use:",
+                worksTitle: "🚀 My Works",
+                worksCppGameDesc: "An OIer-made C++ console game collection — Dou Dizhu, Chinese Chess and Minesweeper, built with pure Win32 API and zero dependencies.",
                 whereTitle: "🌐 Where to Find Me",
+                blogTitle: "✍️ Blog",
                 ojTitle: "🏆 Online Judges",
                 devTitle: "🛠️ Development",
                 socialTitle: "💬 Social Media",
@@ -330,7 +420,10 @@
                 nativeLabel: "母语：",
                 badgeNativeAlt: "简体中文",
                 languagesLabel: "常用语言：",
+                worksTitle: "🚀 我的作品",
+                worksCppGameDesc: "OIer 自制的 C++ 控制台小游戏合集 —— 斗地主、中国象棋、扫雷，纯 Win32 API 实现，零依赖。",
                 whereTitle: "🌐 在哪里找到我",
+                blogTitle: "✍️ 博客",
                 ojTitle: "🏆 在线评测",
                 devTitle: "🛠️ 开发平台",
                 socialTitle: "💬 社交媒体",
