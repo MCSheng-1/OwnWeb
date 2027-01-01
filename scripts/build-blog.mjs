@@ -9,6 +9,7 @@ import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
 import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
+import { bundledThemes } from 'shiki';
 import { unified } from 'unified';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -239,6 +240,16 @@ function rehypeCodeWindows() {
   };
 }
 
+// Shiki ships the Atom One Light palette under the `one-light` ID. Register the
+// palette explicitly as `atom-one-light` so generated HTML records the theme
+// that readers actually see in light mode.
+const oneLightModule = await bundledThemes['one-light']();
+const atomOneLightTheme = {
+  ...(oneLightModule.default || oneLightModule),
+  name: 'atom-one-light',
+  displayName: 'Atom One Light',
+};
+
 const processor = unified()
   .use(remarkParse)
   .use(remarkGfm)
@@ -247,7 +258,7 @@ const processor = unified()
   .use(remarkRehype)
   .use(rehypeKatex, { throwOnError: true, strict: 'ignore' })
   .use(rehypePrettyCode, {
-    theme: { light: 'github-light', dark: 'one-dark-pro' },
+    theme: { light: atomOneLightTheme, dark: 'one-dark-pro' },
     keepBackground: false,
     defaultLang: 'plaintext',
   })

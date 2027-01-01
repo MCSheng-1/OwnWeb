@@ -24,7 +24,7 @@ The avatar is stored locally from the Gravatar associated with `a1226_16@qq.com`
 - Local blog with 23 Markdown posts, rendered to static HTML at build time
 - Paginated blog list with at most 10 posts per page and lailai.one-style numbered controls
 - KaTeX math with both display and inline formulas, pre-rendered into accessible HTML and MathML
-- Traffic-light code windows, a copy button, and GitHub Light / One Dark Pro syntax themes
+- Traffic-light code windows, a copy button, and Atom One Light / One Dark Pro syntax themes
 - Self-hosted Inter font, Gravatar avatar, and local SVG icon sprite, with no external image requests
 - Keyboard-friendly navigation, reduced-motion support, and a skip link
 

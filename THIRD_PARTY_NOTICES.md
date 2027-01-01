@@ -105,10 +105,11 @@ The generated article pages contain KaTeX's HTML and MathML output, with the
 - Copyright: © 2021 Pine Wu; © 2023 Anthony Fu
 - License copy: [LICENSES/SHIKI-MIT.txt](LICENSES/SHIKI-MIT.txt)
 
-Shiki highlights the fenced `cpp` code blocks with its bundled `github-light`
-and `one-dark-pro` themes. The light page mode uses GitHub Light token colors;
-dark mode uses One Dark Pro token colors. The generated HTML carries the token
-colors inline; the surrounding traffic-light window chrome is site-authored CSS.
+Shiki highlights the fenced `cpp` code blocks with the Atom One Light palette
+(Shiki's bundled `one-light`, registered here as `atom-one-light`) and its bundled
+`one-dark-pro` theme. The light page mode uses Atom One Light token colors; dark
+mode uses One Dark Pro token colors. The generated HTML carries the token colors
+inline; the surrounding traffic-light window chrome is site-authored CSS.
 
 ## Site-specific material
 

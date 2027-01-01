@@ -1,6 +1,6 @@
 /*
  * Blog indexes and articles.
- * Code token colors come from Shiki's github-light / one-dark-pro themes;
+ * Code token colors come from Atom One Light / One Dark Pro via Shiki;
  * the surrounding window chrome follows the site's own light/dark tokens.
  */
 
@@ -490,12 +490,12 @@
 /* Traffic-light code windows. Shiki emits both light and dark token colors. */
 
 [data-theme="light"] {
-  --code-window-bg: #ffffff;
-  --code-window-fg: #24292e;
-  --code-window-bar: #f6f8fa;
-  --code-window-border: #d0d7de;
-  --code-window-muted: #57606a;
-  --code-window-button-hover: #eaeef2;
+  --code-window-bg: #fafafa;
+  --code-window-fg: #383a42;
+  --code-window-bar: #f0f0f0;
+  --code-window-border: #d4d4d4;
+  --code-window-muted: #696c77;
+  --code-window-button-hover: #e5e5e6;
   --code-window-copied: #1a7f37;
 }
 
