@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>题解：P14659 病毒传播 | MCSheng</title>
+    <meta id="metaDescription" name="description" content="这道题的暴力非常简单，每次按照操作执行即可，喜提 TLE （具体多少分我也不知道，我没写暴力） 我们发现当感染了病毒的人摘下口罩时，所有摘下口罩的人都会被传染。也就是说只要有一个病人摘下口罩，所有摘下口罩的人都被会被感染，真…">
+    <meta name="author" content="MCSheng">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+
+    <!-- Restore the saved appearance before the stylesheet paints. -->
+    <script>
+        (() => {
+            try {
+                const savedTheme = localStorage.getItem("theme");
+                const theme = savedTheme === "light" || savedTheme === "dark"
+                    ? savedTheme
+                    : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+                document.documentElement.dataset.theme = theme;
+                if (localStorage.getItem("lang") === "zh") {
+                    document.documentElement.lang = "zh-CN";
+                }
+            } catch {
+                // Storage may be unavailable; the default light English page still works.
+            }
+        })();
+    </script>
+
+    <link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/vendor/laikit/theme.css">
+    <link rel="stylesheet" href="../assets/css/site.css">
+    <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+    <link rel="stylesheet" href="../assets/css/blog.css">
+    <script src="../assets/js/site.js" defer></script>
+</head>
+<body id="top" data-page="blog-post">
+    <a class="skip-link" href="#main" data-i18n="skipToContent">Skip to content</a>
+
+    <header class="site-header" id="siteHeader">
+        <nav class="nav" aria-label="Primary navigation" data-i18n-aria-label="navAriaLabel">
+            <button class="icon-button menu-button"
+                    id="menuButton"
+                    type="button"
+                    aria-controls="siteNav"
+                    aria-expanded="false"
+                    aria-label="Open navigation"
+                    title="Open navigation">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <use href="../assets/icons.svg#icon-menu"></use>
+                </svg>
+            </button>
+
+            <a class="brand" href="../index.html">
+                <img class="brand-logo" src="../assets/img/logo.svg" alt="" width="32" height="32">
+                <span data-i18n="brand">MCSheng's Home</span>
+            </a>
+
+            <div class="nav-links" id="siteNav">
+                <a class="nav-link" href="../index.html#about" data-i18n="navAbout">About</a>
+                <a class="nav-link" href="../index.html#works" data-i18n="navWorks">Works</a>
+                <a class="nav-link is-active"
+                   href="index.html"
+                   data-i18n="navBlog"
+                   aria-current="page">Blog</a>
+            </div>
+
+            <div class="nav-actions">
+                <button class="icon-button lang-button"
+                        id="langButton"
+                        type="button"
+                        aria-label="Switch language to Chinese"
+                        title="Switch language to Chinese">
+                    <span data-i18n="langButtonText">中文</span>
+                </button>
+                <button class="icon-button theme-button"
+                        id="themeButton"
+                        type="button"
+                        aria-label="Switch to dark mode"
+                        title="Switch to dark mode">
+                    <svg class="icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <use href="../assets/icons.svg#icon-sun"></use>
+                    </svg>
+                    <svg class="icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <use href="../assets/icons.svg#icon-moon"></use>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+        <main id="main" class="blog-main">
+            <div class="blog-article">
+                <nav class="post-breadcrumb" aria-label="Breadcrumb">
+                    <a href="index.html">
+                        <span aria-hidden="true">←</span>
+                        <span data-i18n="blogBack">Back to blog</span>
+                    </a>
+                </nav>
+
+                <header class="post-header">
+                    <div class="blog-tags"><span class="blog-tag blog-tag--code">C++</span><span class="blog-tag blog-tag--math">数学</span><span class="blog-tag blog-tag--solution">题解</span></div>
+                    <h1 class="post-title" lang="zh-CN">题解：P14659 病毒传播</h1>
+                </header>
+
+                <article class="card post-content" lang="zh-CN">
+<p><a href="https://www.luogu.com.cn/problem/P14659">题目传送门</a></p>
+<h2>暴力</h2>
+<p>这道题的暴力非常简单，每次按照操作执行即可，喜提 TLE （<del>具体多少分我也不知道，我没写暴力</del>）</p>
+<h2>优化思路</h2>
+<p>我们发现当感染了病毒的人摘下口罩时，所有摘下口罩的人都会被传染。<strong>也就是说只要有一个病人摘下口罩，所有摘下口罩的人都被会被感染</strong>，<del>真是害群之马</del></p>
+<h2>优化实现</h2>
+<ul>
+<li>按照上述思路，我们维护一个变量 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">dz</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span>，它表示感染病毒并摘口罩的人的个数。当 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>z</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">dz = 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> 时，安然无恙。一旦 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>z</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">dz ≥ 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8304em;vertical-align:-0.136em;"></span><span class="mord mathnormal">d</span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> ，没戴口罩的人就惨了</li>
+<li>接下来定义一个 <strong>set</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mi>h</mi><mi>a</mi><mi>i</mi></mrow><annotation encoding="application/x-tex">zhai</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mord mathnormal">hai</span></span></span></span>，顾名思义就是<strong>目前没病的、摘下口罩的人</strong>。每当 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>z</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">dz ≥ 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8304em;vertical-align:-0.136em;"></span><span class="mord mathnormal">d</span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> ，所有在 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mi>h</mi><mi>a</mi><mi>i</mi></mrow><annotation encoding="application/x-tex">zhai</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mord mathnormal">hai</span></span></span></span> 里的人被传染。这里一定要注意，传染完了立刻清空 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mi>h</mi><mi>a</mi><mi>i</mi></mrow><annotation encoding="application/x-tex">zhai</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mord mathnormal">hai</span></span></span></span>，不然会重复遍历，相当于没优化。zhai 的维护很简单，有人摘就 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mi>n</mi><mi>s</mi><mi>e</mi><mi>r</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">insert</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">in</span><span class="mord mathnormal" style="margin-right:0.0278em;">ser</span><span class="mord mathnormal">t</span></span></span></span>，有人戴就 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mi>r</mi><mi>a</mi><mi>s</mi><mi>e</mi></mrow><annotation encoding="application/x-tex">erase</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">er</span><span class="mord mathnormal">a</span><span class="mord mathnormal">se</span></span></span></span></li>
+</ul>
+<h2>AC CODE:</h2>
+<figure data-rehype-pretty-code-figure="" class="code-window"><div class="code-window-bar"><span class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></span><span class="code-language">C++</span><button type="button" class="code-copy" aria-label="Copy code" title="Copy code">Copy</button></div><pre tabindex="0" data-language="cpp" data-theme="github-light one-dark-pro"><code data-language="cpp" data-theme="github-light one-dark-pro" style="display: grid;"><span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">#include</span><span style="--shiki-light:#032F62;--shiki-dark:#98C379">&#x3C;bits/stdc++.h></span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">using</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> namespace</span><span style="--shiki-light:#6F42C1;--shiki-dark:#E5C07B"> std</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">typedef</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> long</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> long</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> ll</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">typedef</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> pair</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">&#x3C;int</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">,</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">int></span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> pii</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">const</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> int</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> maxn</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#D19A66"> 5</span><span style="--shiki-light:#D73A49;--shiki-dark:#E06C75">e</span><span style="--shiki-light:#005CC5;--shiki-dark:#D19A66">5</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">+</span><span style="--shiki-light:#005CC5;--shiki-dark:#D19A66">5</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">int</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> n</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">,</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">q</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">int</span><span style="--shiki-light:#24292E;--shiki-dark:#E5C07B"> a</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">[</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">maxn</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">];</span><span style="--shiki-light:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#7F848E;--shiki-dark-font-style:italic"> //戴没戴口罩</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">bool</span><span style="--shiki-light:#24292E;--shiki-dark:#E5C07B"> d</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">[</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">maxn</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">];</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">set</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">&#x3C;int></span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> zhai</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">int</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> dz</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#D19A66"> 0</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span><span style="--shiki-light:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#7F848E;--shiki-dark-font-style:italic"> //感染病毒并摘口罩的人的个数</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">int</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF"> main</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">()</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">{</span></span>
+<span data-line=""><span style="--shiki-light:#6F42C1;--shiki-dark:#ABB2BF">	ios</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">::</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">sync_with_stdio</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#D19A66">false</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">);</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#E5C07B">	cin</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">tie</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#D19A66">nullptr</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">);</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">	cin</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">>></span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">n</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">>></span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">q</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">	for</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">int</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> i</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#D19A66">1</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">i</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">&#x3C;=</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">n</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">i</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">++</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">) </span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">cin</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">>></span><span style="--shiki-light:#24292E;--shiki-dark:#E5C07B">d</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">[</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">i</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">],</span><span style="--shiki-light:#24292E;--shiki-dark:#E5C07B">a</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">[</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">i</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">] </span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#D19A66"> 1</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">	while</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">q</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">--</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">)</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">	{</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">		int</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> x</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">		cin</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">>></span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">x</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">		if</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#24292E;--shiki-dark:#E5C07B">a</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">[</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">x</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">] </span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">==</span><span style="--shiki-light:#005CC5;--shiki-dark:#D19A66"> 1</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">)</span><span style="--shiki-light:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#7F848E;--shiki-dark-font-style:italic"> //摘</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">		{</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#E5C07B">			a</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">[</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">x</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">] </span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#D19A66"> 0</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">			if</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#56B6C2">!</span><span style="--shiki-light:#24292E;--shiki-dark:#E5C07B">d</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">[</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">x</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">]) </span><span style="--shiki-light:#24292E;--shiki-dark:#E5C07B">zhai</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">insert</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">x</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">);</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">			else</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> dz</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">++</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">			if</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">dz</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">)</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">			{</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">				for</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">int</span><span style="--shiki-light:#24292E;--shiki-dark:#E5C07B"> x</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF"> : </span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">zhai</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">) </span><span style="--shiki-light:#24292E;--shiki-dark:#E5C07B">d</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">[</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">x</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">] </span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#D19A66"> 1</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">				dz</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> +=</span><span style="--shiki-light:#24292E;--shiki-dark:#E5C07B"> zhai</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">size</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">();</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#E5C07B">				zhai</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">clear</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">();</span></span>
+<span data-line=""><span style="--shiki-light:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#7F848E;--shiki-dark-font-style:italic">                //感染</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">			}</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">		}</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">		else</span><span style="--shiki-light:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#7F848E;--shiki-dark-font-style:italic"> //戴</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">		{</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">			if</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#24292E;--shiki-dark:#E5C07B">d</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">[</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">x</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">]) </span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">dz</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">--</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#E5C07B">			a</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">[</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">x</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">] </span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#D19A66"> 1</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#E5C07B">			zhai</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">erase</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">x</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">);</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">		}</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">	}</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">	for</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">int</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> i</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#D19A66">1</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">i</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">&#x3C;=</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">n</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">i</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">++</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">) </span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">cout</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">&#x3C;&#x3C;</span><span style="--shiki-light:#24292E;--shiki-dark:#E5C07B">d</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">[</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">i</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">]</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">&#x3C;&#x3C;</span><span style="--shiki-light:#032F62;--shiki-dark:#98C379">' '</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">}</span></span></code></pre></figure>
+                </article>
+            </div>
+        </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p data-i18n="thanks">Thanks for visiting!</p>
+            <p>
+                <a href="https://github.com/MCSheng-1/OwnWeb" target="_blank" rel="noopener noreferrer" data-i18n="footerSource">Source on GitHub</a>
+            </p>
+            <p>
+                <span data-i18n="footerCredit">Design adapted from</span>
+                <a href="https://lailai.one" target="_blank" rel="noopener noreferrer">lailai.one</a>
+                (<a href="../LICENSES/LAILAI0916-MIT.txt">MIT</a>)
+                <span class="footer-separator" aria-hidden="true">·</span>
+                <a href="../THIRD_PARTY_NOTICES.md" data-i18n="footerLicenses">Credits &amp; licenses</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

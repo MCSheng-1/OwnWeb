@@ -28,8 +28,13 @@
       navAriaLabel: "Primary navigation",
       navAbout: "About",
       navWorks: "Works",
-      navProfiles: "Coding Profiles",
       navBlog: "Blog",
+      blogPageTitle: "Blog | MCSheng",
+      blogMetaDescription: "Notes, solutions, and formula derivations by MCSheng.",
+      blogSubtitle: "Notes, solutions, and formula derivations.",
+      blogPostsLabel: "posts",
+      blogReadMore: "Read post",
+      blogBack: "Back to blog",
       menuOpenLabel: "Open navigation",
       menuCloseLabel: "Close navigation",
       langButtonText: "中文",
@@ -68,6 +73,10 @@
       footerSource: "Source on GitHub",
       footerCredit: "Design adapted from",
       footerLicenses: "Credits & licenses",
+      copyCode: "Copy",
+      copiedCode: "Copied",
+      copyCodeAria: "Copy code",
+      copiedCodeAria: "Code copied",
     },
     zh: {
       pageTitle: "MCSheng | 个人主页",
@@ -78,8 +87,13 @@
       navAriaLabel: "主导航",
       navAbout: "关于",
       navWorks: "作品",
-      navProfiles: "竞赛主页",
       navBlog: "博客",
+      blogPageTitle: "博客 | MCSheng",
+      blogMetaDescription: "MCSheng 的题解、学习笔记与公式推导。",
+      blogSubtitle: "题解、学习笔记与公式推导。",
+      blogPostsLabel: "篇文章",
+      blogReadMore: "阅读全文",
+      blogBack: "返回博客",
       menuOpenLabel: "打开导航",
       menuCloseLabel: "关闭导航",
       langButtonText: "EN",
@@ -118,6 +132,10 @@
       footerSource: "GitHub 源码",
       footerCredit: "设计借鉴自",
       footerLicenses: "致谢与许可",
+      copyCode: "复制",
+      copiedCode: "已复制",
+      copyCodeAria: "复制代码",
+      copiedCodeAria: "复制代码成功",
     },
   };
 
@@ -161,6 +179,9 @@
   const roleTextEl = document.getElementById("roleText");
   const timeTextEl = document.getElementById("localTime");
   const timeIconUse = document.getElementById("timeIconUse");
+  const page = document.body.dataset.page || "home";
+  const hasHomeIdentity = Boolean(rolePrefixEl && roleTextEl);
+  const hasLocalTime = Boolean(timeTextEl && timeIconUse);
 
   let menuOpen = false;
 
@@ -188,10 +209,12 @@
   function applyLanguage() {
     const dict = i18n[state.lang];
     document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
-    document.title = dict.pageTitle;
-
-    if (metaDescription) {
-      metaDescription.setAttribute("content", dict.metaDescription);
+    if (page === "home") {
+      document.title = dict.pageTitle;
+      if (metaDescription) metaDescription.setAttribute("content", dict.metaDescription);
+    } else if (page === "blog-index") {
+      document.title = dict.blogPageTitle;
+      if (metaDescription) metaDescription.setAttribute("content", dict.blogMetaDescription);
     }
 
     document.querySelectorAll("[data-i18n]").forEach((element) => {
@@ -217,8 +240,39 @@
 
     langButton.setAttribute("aria-label", dict.langButtonAria);
     langButton.title = dict.langButtonAria;
+    refreshCopyButtons();
     applyMenuLabel();
     applyTheme();
+  }
+
+  function refreshCopyButtons() {
+    const dict = i18n[state.lang];
+    document.querySelectorAll(".code-copy").forEach((button) => {
+      const copied = button.dataset.copied === "true";
+      const label = copied ? dict.copiedCode : dict.copyCode;
+      const description = copied ? dict.copiedCodeAria : dict.copyCodeAria;
+      button.textContent = label;
+      button.setAttribute("aria-label", description);
+      button.title = description;
+    });
+  }
+
+  async function copyCodeText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.append(textarea);
+    textarea.select();
+    const copied = document.execCommand("copy");
+    textarea.remove();
+    if (!copied) throw new Error("Copy command was rejected");
   }
 
   function setMenuOpen(open) {
@@ -239,6 +293,7 @@
   }
 
   function paintIdentity() {
+    if (!hasHomeIdentity) return;
     const identity = currentIdentity();
     rolePrefixEl.textContent = identity.prefix;
     roleTextEl.textContent = identityText;
@@ -250,6 +305,7 @@
   }
 
   function tickIdentity() {
+    if (!hasHomeIdentity) return;
     const { label } = currentIdentity();
 
     if (reducedMotion.matches) {
@@ -278,6 +334,7 @@
   }
 
   function initializeIdentity() {
+    if (!hasHomeIdentity) return;
     window.clearTimeout(identityTimer);
     identityIndex = 0;
     identityDeleting = false;
@@ -298,6 +355,7 @@
   }
 
   function resetIdentity() {
+    if (!hasHomeIdentity) return;
     window.clearTimeout(identityTimer);
     identityIndex = 0;
     identityDeleting = false;
@@ -316,6 +374,7 @@
   }
 
   function updateLocalTime() {
+    if (!hasLocalTime) return;
     // The site owner's time zone is fixed at UTC+08:00 (Asia/Shanghai).
     const shanghai = new Date(Date.now() + 8 * 60 * 60 * 1000);
     const hours = shanghai.getUTCHours();
@@ -331,7 +390,7 @@
     state.lang = state.lang === "en" ? "zh" : "en";
     storage.set("lang", state.lang);
     applyLanguage();
-    resetIdentity();
+    if (hasHomeIdentity) resetIdentity();
   });
 
   themeButton.addEventListener("click", () => {
@@ -348,6 +407,7 @@
   });
 
   reducedMotion.addEventListener("change", (event) => {
+    if (!hasHomeIdentity) return;
     window.clearTimeout(identityTimer);
     if (event.matches) {
       identityDeleting = false;
@@ -391,13 +451,37 @@
   });
 
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) {
+    if (!document.hidden && hasLocalTime) {
       updateLocalTime();
     }
   });
 
+  document.addEventListener("click", async (event) => {
+    const button =
+      event.target instanceof Element ? event.target.closest(".code-copy") : null;
+    if (!button) return;
+    const code = button.closest(".code-window")?.querySelector("pre code");
+    if (!code) return;
+
+    try {
+      await copyCodeText(code.textContent || "");
+      button.dataset.copied = "true";
+      refreshCopyButtons();
+      window.clearTimeout(button.copyResetTimer);
+      button.copyResetTimer = window.setTimeout(() => {
+        delete button.dataset.copied;
+        refreshCopyButtons();
+      }, 1600);
+    } catch {
+      delete button.dataset.copied;
+      refreshCopyButtons();
+    }
+  });
+
   applyLanguage();
-  initializeIdentity();
-  updateLocalTime();
-  window.setInterval(updateLocalTime, 30000);
+  if (hasHomeIdentity) initializeIdentity();
+  if (hasLocalTime) {
+    updateLocalTime();
+    window.setInterval(updateLocalTime, 30000);
+  }
 })();

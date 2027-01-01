@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>快速幂 | MCSheng</title>
+    <meta id="metaDescription" name="description" content="C++ 代码笔记。">
+    <meta name="author" content="MCSheng">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+
+    <!-- Restore the saved appearance before the stylesheet paints. -->
+    <script>
+        (() => {
+            try {
+                const savedTheme = localStorage.getItem("theme");
+                const theme = savedTheme === "light" || savedTheme === "dark"
+                    ? savedTheme
+                    : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+                document.documentElement.dataset.theme = theme;
+                if (localStorage.getItem("lang") === "zh") {
+                    document.documentElement.lang = "zh-CN";
+                }
+            } catch {
+                // Storage may be unavailable; the default light English page still works.
+            }
+        })();
+    </script>
+
+    <link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/vendor/laikit/theme.css">
+    <link rel="stylesheet" href="../assets/css/site.css">
+    <link rel="stylesheet" href="../assets/css/blog.css">
+    <script src="../assets/js/site.js" defer></script>
+</head>
+<body id="top" data-page="blog-post">
+    <a class="skip-link" href="#main" data-i18n="skipToContent">Skip to content</a>
+
+    <header class="site-header" id="siteHeader">
+        <nav class="nav" aria-label="Primary navigation" data-i18n-aria-label="navAriaLabel">
+            <button class="icon-button menu-button"
+                    id="menuButton"
+                    type="button"
+                    aria-controls="siteNav"
+                    aria-expanded="false"
+                    aria-label="Open navigation"
+                    title="Open navigation">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <use href="../assets/icons.svg#icon-menu"></use>
+                </svg>
+            </button>
+
+            <a class="brand" href="../index.html">
+                <img class="brand-logo" src="../assets/img/logo.svg" alt="" width="32" height="32">
+                <span data-i18n="brand">MCSheng's Home</span>
+            </a>
+
+            <div class="nav-links" id="siteNav">
+                <a class="nav-link" href="../index.html#about" data-i18n="navAbout">About</a>
+                <a class="nav-link" href="../index.html#works" data-i18n="navWorks">Works</a>
+                <a class="nav-link is-active"
+                   href="index.html"
+                   data-i18n="navBlog"
+                   aria-current="page">Blog</a>
+            </div>
+
+            <div class="nav-actions">
+                <button class="icon-button lang-button"
+                        id="langButton"
+                        type="button"
+                        aria-label="Switch language to Chinese"
+                        title="Switch language to Chinese">
+                    <span data-i18n="langButtonText">中文</span>
+                </button>
+                <button class="icon-button theme-button"
+                        id="themeButton"
+                        type="button"
+                        aria-label="Switch to dark mode"
+                        title="Switch to dark mode">
+                    <svg class="icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <use href="../assets/icons.svg#icon-sun"></use>
+                    </svg>
+                    <svg class="icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <use href="../assets/icons.svg#icon-moon"></use>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+        <main id="main" class="blog-main">
+            <div class="blog-article">
+                <nav class="post-breadcrumb" aria-label="Breadcrumb">
+                    <a href="index.html">
+                        <span aria-hidden="true">←</span>
+                        <span data-i18n="blogBack">Back to blog</span>
+                    </a>
+                </nav>
+
+                <header class="post-header">
+                    <div class="blog-tags"><span class="blog-tag blog-tag--code">C++</span></div>
+                    <h1 class="post-title" lang="zh-CN">快速幂</h1>
+                </header>
+
+                <article class="card post-content" lang="zh-CN">
+<p><strong><a href="https://www.luogu.com.cn/problem/P1226">模板题</a></strong></p>
+<hr>
+<figure data-rehype-pretty-code-figure="" class="code-window"><div class="code-window-bar"><span class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></span><span class="code-language">C++</span><button type="button" class="code-copy" aria-label="Copy code" title="Copy code">Copy</button></div><pre tabindex="0" data-language="cpp" data-theme="github-light one-dark-pro"><code data-language="cpp" data-theme="github-light one-dark-pro" style="display: grid;"><span data-line=""><span style="--shiki-light:#6F42C1;--shiki-dark:#E5C07B">ll</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF"> qpow</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#6F42C1;--shiki-dark:#E5C07B">ll</span><span style="--shiki-light:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#E06C75;--shiki-dark-font-style:italic"> a</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">, </span><span style="--shiki-light:#6F42C1;--shiki-dark:#E5C07B">ll</span><span style="--shiki-light:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#E06C75;--shiki-dark-font-style:italic"> b</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">, </span><span style="--shiki-light:#6F42C1;--shiki-dark:#E5C07B">ll</span><span style="--shiki-light:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#E06C75;--shiki-dark-font-style:italic"> mod</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">)</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">{</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">	a</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> %=</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> mod</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">	if</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">a</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> &#x3C;</span><span style="--shiki-light:#005CC5;--shiki-dark:#D19A66"> 0</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">) </span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">a</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> +=</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> mod</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span></span>
+<span data-line=""><span style="--shiki-light:#6F42C1;--shiki-dark:#E5C07B">	ll</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> res</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#D19A66"> 1</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> %</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> mod</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">	while</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">b</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> ></span><span style="--shiki-light:#005CC5;--shiki-dark:#D19A66"> 0</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">)</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">	{</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">		if</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">b</span><span style="--shiki-light:#D73A49;--shiki-dark:#56B6C2"> &#x26;</span><span style="--shiki-light:#005CC5;--shiki-dark:#D19A66"> 1</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">) </span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">res</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> res</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> *</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> a</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> %</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> mod</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">		a</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> a</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> *</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> a</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> %</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> mod</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">		b</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> >>=</span><span style="--shiki-light:#005CC5;--shiki-dark:#D19A66"> 1</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">	}</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">	return</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> res</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">}</span></span></code></pre></figure>
+                </article>
+            </div>
+        </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p data-i18n="thanks">Thanks for visiting!</p>
+            <p>
+                <a href="https://github.com/MCSheng-1/OwnWeb" target="_blank" rel="noopener noreferrer" data-i18n="footerSource">Source on GitHub</a>
+            </p>
+            <p>
+                <span data-i18n="footerCredit">Design adapted from</span>
+                <a href="https://lailai.one" target="_blank" rel="noopener noreferrer">lailai.one</a>
+                (<a href="../LICENSES/LAILAI0916-MIT.txt">MIT</a>)
+                <span class="footer-separator" aria-hidden="true">·</span>
+                <a href="../THIRD_PARTY_NOTICES.md" data-i18n="footerLicenses">Credits &amp; licenses</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

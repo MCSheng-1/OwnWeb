@@ -1,0 +1,22 @@
+{
+  "name": "mcsheng-home",
+  "version": "1.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "description": "MCSheng's personal homepage and handwritten Markdown blog.",
+  "scripts": {
+    "blog:build": "node scripts/build-blog.mjs"
+  },
+  "devDependencies": {
+    "katex": "0.19.6",
+    "rehype-katex": "7.0.1",
+    "rehype-pretty-code": "0.14.6",
+    "rehype-stringify": "10.0.1",
+    "remark-gfm": "4.0.1",
+    "remark-math": "6.0.0",
+    "remark-parse": "11.0.0",
+    "remark-rehype": "11.1.2",
+    "shiki": "4.8.3",
+    "unified": "11.0.6"
+  }
+}

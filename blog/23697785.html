@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>树状数组 | MCSheng</title>
+    <meta id="metaDescription" name="description" content="C++ 代码笔记。">
+    <meta name="author" content="MCSheng">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+
+    <!-- Restore the saved appearance before the stylesheet paints. -->
+    <script>
+        (() => {
+            try {
+                const savedTheme = localStorage.getItem("theme");
+                const theme = savedTheme === "light" || savedTheme === "dark"
+                    ? savedTheme
+                    : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+                document.documentElement.dataset.theme = theme;
+                if (localStorage.getItem("lang") === "zh") {
+                    document.documentElement.lang = "zh-CN";
+                }
+            } catch {
+                // Storage may be unavailable; the default light English page still works.
+            }
+        })();
+    </script>
+
+    <link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/vendor/laikit/theme.css">
+    <link rel="stylesheet" href="../assets/css/site.css">
+    <link rel="stylesheet" href="../assets/css/blog.css">
+    <script src="../assets/js/site.js" defer></script>
+</head>
+<body id="top" data-page="blog-post">
+    <a class="skip-link" href="#main" data-i18n="skipToContent">Skip to content</a>
+
+    <header class="site-header" id="siteHeader">
+        <nav class="nav" aria-label="Primary navigation" data-i18n-aria-label="navAriaLabel">
+            <button class="icon-button menu-button"
+                    id="menuButton"
+                    type="button"
+                    aria-controls="siteNav"
+                    aria-expanded="false"
+                    aria-label="Open navigation"
+                    title="Open navigation">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <use href="../assets/icons.svg#icon-menu"></use>
+                </svg>
+            </button>
+
+            <a class="brand" href="../index.html">
+                <img class="brand-logo" src="../assets/img/logo.svg" alt="" width="32" height="32">
+                <span data-i18n="brand">MCSheng's Home</span>
+            </a>
+
+            <div class="nav-links" id="siteNav">
+                <a class="nav-link" href="../index.html#about" data-i18n="navAbout">About</a>
+                <a class="nav-link" href="../index.html#works" data-i18n="navWorks">Works</a>
+                <a class="nav-link is-active"
+                   href="index.html"
+                   data-i18n="navBlog"
+                   aria-current="page">Blog</a>
+            </div>
+
+            <div class="nav-actions">
+                <button class="icon-button lang-button"
+                        id="langButton"
+                        type="button"
+                        aria-label="Switch language to Chinese"
+                        title="Switch language to Chinese">
+                    <span data-i18n="langButtonText">中文</span>
+                </button>
+                <button class="icon-button theme-button"
+                        id="themeButton"
+                        type="button"
+                        aria-label="Switch to dark mode"
+                        title="Switch to dark mode">
+                    <svg class="icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <use href="../assets/icons.svg#icon-sun"></use>
+                    </svg>
+                    <svg class="icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <use href="../assets/icons.svg#icon-moon"></use>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+        <main id="main" class="blog-main">
+            <div class="blog-article">
+                <nav class="post-breadcrumb" aria-label="Breadcrumb">
+                    <a href="index.html">
+                        <span aria-hidden="true">←</span>
+                        <span data-i18n="blogBack">Back to blog</span>
+                    </a>
+                </nav>
+
+                <header class="post-header">
+                    <div class="blog-tags"><span class="blog-tag blog-tag--code">C++</span></div>
+                    <h1 class="post-title" lang="zh-CN">树状数组</h1>
+                </header>
+
+                <article class="card post-content" lang="zh-CN">
+<p><strong><a href="https://oi-wiki.org/ds/fenwick/">OI Wiki</a></strong></p>
+<p><strong><a href="https://www.luogu.com.cn/problem/P3374">模板题1</a></strong></p>
+<p><strong><a href="https://www.luogu.com.cn/problem/P3368">模板题2</a></strong></p>
+<hr>
+<h2>树状数组求和版</h2>
+<figure data-rehype-pretty-code-figure="" class="code-window"><div class="code-window-bar"><span class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></span><span class="code-language">C++</span><button type="button" class="code-copy" aria-label="Copy code" title="Copy code">Copy</button></div><pre tabindex="0" data-language="cpp" data-theme="github-light one-dark-pro"><code data-language="cpp" data-theme="github-light one-dark-pro" style="display: grid;"><span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">typedef</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> long</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> long</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> ll</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">const</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> ll</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> INF</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#E06C75"> 0x</span><span style="--shiki-light:#005CC5;--shiki-dark:#D19A66">3f3f3f3f3f3f3f3f</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span></span>
+<span data-line=""> </span>
+<span data-line=""><span style="--shiki-light:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#7F848E;--shiki-dark-font-style:italic">// lowbit: x 的二进制表示中最低位的 1 所对应的值</span></span>
+<span data-line=""><span style="--shiki-light:#6F42C1;--shiki-dark:#E5C07B">ll</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF"> lowbit</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#6F42C1;--shiki-dark:#E5C07B">ll</span><span style="--shiki-light:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#E06C75;--shiki-dark-font-style:italic"> x</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">) {</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">return</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> x</span><span style="--shiki-light:#D73A49;--shiki-dark:#56B6C2"> &#x26;</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> -</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">x</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;}</span></span>
+<span data-line=""> </span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">struct</span><span style="--shiki-light:#6F42C1;--shiki-dark:#E5C07B"> FenwickSum</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">{</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">	int</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> n</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span><span style="--shiki-light:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#7F848E;--shiki-dark-font-style:italic"> // 数组长度, 实际范围 1 ~ n</span></span>
+<span data-line=""><span style="--shiki-light:#6F42C1;--shiki-dark:#E5C07B">	vector</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">&#x3C;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#E5C07B">ll</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">> </span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">tr</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span><span style="--shiki-light:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#7F848E;--shiki-dark-font-style:italic"> // 树状数组</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">	</span></span>
+<span data-line=""><span style="--shiki-light:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#7F848E;--shiki-dark-font-style:italic">	// 初始化: 清空树状数组</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">	void</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF"> init</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">int</span><span style="--shiki-light:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#E06C75;--shiki-dark-font-style:italic"> _n</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">) </span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">	{</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">		n</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> _n</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#E5C07B">		tr</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">assign</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">n</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">+</span><span style="--shiki-light:#005CC5;--shiki-dark:#D19A66">1</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#D19A66">0</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">);</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">	}</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">	</span></span>
+<span data-line=""><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">	FenwickSum</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">int</span><span style="--shiki-light:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#E06C75;--shiki-dark-font-style:italic"> _n</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#D19A66"> 0</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">) { </span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">init</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">_n</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">); }</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">	</span></span>
+<span data-line=""><span style="--shiki-light:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#7F848E;--shiki-dark-font-style:italic">	// 建树, a 的有效下标为 1 ~ n</span></span>
+<span data-line=""><span style="--shiki-light:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#7F848E;--shiki-dark-font-style:italic">    // 时间复杂度：O(n) </span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">	void</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF"> build</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">const</span><span style="--shiki-light:#6F42C1;--shiki-dark:#E5C07B"> vector</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">&#x3C;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#E5C07B">ll</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">></span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">&#x26;</span><span style="--shiki-light:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#E06C75;--shiki-dark-font-style:italic"> a</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">, </span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">int</span><span style="--shiki-light:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#E06C75;--shiki-dark-font-style:italic"> _n</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">)</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">	{</span></span>
+<span data-line=""><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">		init</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">_n</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">);</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">		for</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">int</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> i</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#D19A66">1</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">; </span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">i</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">&#x3C;=</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">n</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">; </span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">i</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">++</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">)</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">		{</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#E5C07B">			tr</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">[</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">i</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">] </span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">+=</span><span style="--shiki-light:#24292E;--shiki-dark:#E5C07B"> a</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">[</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">i</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">];</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">			int</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> p</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> i</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> +</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF"> lowbit</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">i</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">);</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">			if</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">p</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> &#x3C;=</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> n</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">) </span><span style="--shiki-light:#24292E;--shiki-dark:#E5C07B">tr</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">[</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">p</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">] </span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">+=</span><span style="--shiki-light:#24292E;--shiki-dark:#E5C07B"> tr</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">[</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">i</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">];</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">		}</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">	}</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">	</span></span>
+<span data-line=""><span style="--shiki-light:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#7F848E;--shiki-dark-font-style:italic">	// 求原数组 [1,x] 的前缀和</span></span>
+<span data-line=""><span style="--shiki-light:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#7F848E;--shiki-dark-font-style:italic">	// 时间复杂度：O(log(x))</span></span>
+<span data-line=""><span style="--shiki-light:#6F42C1;--shiki-dark:#E5C07B">	ll</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF"> get</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">int</span><span style="--shiki-light:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#E06C75;--shiki-dark-font-style:italic"> x</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">)</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">	{</span></span>
+<span data-line=""><span style="--shiki-light:#6F42C1;--shiki-dark:#E5C07B">		ll</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> ans</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#D19A66"> 0</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">		for</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(;</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">x</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">>=</span><span style="--shiki-light:#005CC5;--shiki-dark:#D19A66">1</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">x</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">-=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">lowbit</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">x</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">)) </span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">ans</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> +=</span><span style="--shiki-light:#24292E;--shiki-dark:#E5C07B"> tr</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">[</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">x</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">];</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">		return</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> ans</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">	}</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">	</span></span>
+<span data-line=""><span style="--shiki-light:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#7F848E;--shiki-dark-font-style:italic">	// 给下标 x 加上 v</span></span>
+<span data-line=""><span style="--shiki-light:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#7F848E;--shiki-dark-font-style:italic">	// 时间复杂度：O(log(n))</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">	void</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF"> add</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">int</span><span style="--shiki-light:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#E06C75;--shiki-dark-font-style:italic"> x</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">,</span><span style="--shiki-light:#6F42C1;--shiki-dark:#E5C07B">ll</span><span style="--shiki-light:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#E06C75;--shiki-dark-font-style:italic"> v</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">)</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">	{</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">		for</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(;</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">x</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">&#x3C;=</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">n</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">x</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">+=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">lowbit</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">x</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">)) </span><span style="--shiki-light:#24292E;--shiki-dark:#E5C07B">tr</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">[</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">x</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">] </span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">+=</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> v</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">	}</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">	</span></span>
+<span data-line=""><span style="--shiki-light:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#7F848E;--shiki-dark-font-style:italic">	// 前缀和：[l,r] 的和</span></span>
+<span data-line=""><span style="--shiki-light:#6F42C1;--shiki-dark:#E5C07B">	ll</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF"> sum</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">int</span><span style="--shiki-light:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#E06C75;--shiki-dark-font-style:italic"> l</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">, </span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">int</span><span style="--shiki-light:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#E06C75;--shiki-dark-font-style:italic"> r</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">)</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">	{</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">		return</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF"> get</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">r</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">-</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF"> get</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">l</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">-</span><span style="--shiki-light:#005CC5;--shiki-dark:#D19A66">1</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">);</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">	}</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">	</span></span>
+<span data-line=""><span style="--shiki-light:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#7F848E;--shiki-dark-font-style:italic">	// 原数组第 x 个数的值</span></span>
+<span data-line=""><span style="--shiki-light:#6F42C1;--shiki-dark:#E5C07B">	ll</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF"> Idx_val</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">int</span><span style="--shiki-light:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#E06C75;--shiki-dark-font-style:italic"> x</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">)</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">	{</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">		return</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF"> sum</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">x</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">,</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">x</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">);</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">	}</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">};</span></span></code></pre></figure>
+<hr>
+<h2>树状数组最大值版</h2>
+<figure data-rehype-pretty-code-figure="" class="code-window"><div class="code-window-bar"><span class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></span><span class="code-language">C++</span><button type="button" class="code-copy" aria-label="Copy code" title="Copy code">Copy</button></div><pre tabindex="0" data-language="cpp" data-theme="github-light one-dark-pro"><code data-language="cpp" data-theme="github-light one-dark-pro" style="display: grid;"><span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">typedef</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> long</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> long</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> ll</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">const</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> ll</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> INF</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#E06C75"> 0x</span><span style="--shiki-light:#005CC5;--shiki-dark:#D19A66">3f3f3f3f3f3f3f3f</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span></span>
+<span data-line=""> </span>
+<span data-line=""><span style="--shiki-light:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#7F848E;--shiki-dark-font-style:italic">// lowbit: x 的二进制表示中最低位的 1 所对应的值</span></span>
+<span data-line=""><span style="--shiki-light:#6F42C1;--shiki-dark:#E5C07B">ll</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF"> lowbit</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#6F42C1;--shiki-dark:#E5C07B">ll</span><span style="--shiki-light:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#E06C75;--shiki-dark-font-style:italic"> x</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">) {</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">return</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> x</span><span style="--shiki-light:#D73A49;--shiki-dark:#56B6C2"> &#x26;</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> -</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">x</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;}</span></span>
+<span data-line=""> </span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">struct</span><span style="--shiki-light:#6F42C1;--shiki-dark:#E5C07B"> FenwickMax</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">{</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">	int</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> n</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span><span style="--shiki-light:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#7F848E;--shiki-dark-font-style:italic"> // 数组长度, 实际范围 1 ~ n</span></span>
+<span data-line=""><span style="--shiki-light:#6F42C1;--shiki-dark:#E5C07B">	vector</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">&#x3C;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#E5C07B">ll</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">> </span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">tr</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span><span style="--shiki-light:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#7F848E;--shiki-dark-font-style:italic"> // 树状数组</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">	</span></span>
+<span data-line=""><span style="--shiki-light:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#7F848E;--shiki-dark-font-style:italic">	// 初始化: 清空树状数组</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">	void</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF"> init</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">int</span><span style="--shiki-light:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#E06C75;--shiki-dark-font-style:italic"> _n</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">) </span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">	{</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">		n</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> _n</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#E5C07B">		tr</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">assign</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">n</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">+</span><span style="--shiki-light:#005CC5;--shiki-dark:#D19A66">1</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">, </span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">INF</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">);</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">	}</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">	</span></span>
+<span data-line=""><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">	FenwickMax</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">int</span><span style="--shiki-light:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#E06C75;--shiki-dark-font-style:italic"> _n</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#D19A66"> 0</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">) { </span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">init</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">_n</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">); }</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">	</span></span>
+<span data-line=""><span style="--shiki-light:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#7F848E;--shiki-dark-font-style:italic">	// 建树, a 的有效下标为 1 ~ n</span></span>
+<span data-line=""><span style="--shiki-light:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#7F848E;--shiki-dark-font-style:italic">    // 时间复杂度：O(n) </span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">	void</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF"> build</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">const</span><span style="--shiki-light:#6F42C1;--shiki-dark:#E5C07B"> vector</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">&#x3C;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#E5C07B">ll</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">></span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">&#x26;</span><span style="--shiki-light:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#E06C75;--shiki-dark-font-style:italic"> a</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">, </span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">int</span><span style="--shiki-light:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#E06C75;--shiki-dark-font-style:italic"> _n</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">)</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">	{</span></span>
+<span data-line=""><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">		init</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">_n</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">);</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">		for</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">int</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> i</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#D19A66">1</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">; </span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">i</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">&#x3C;=</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">n</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">; </span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">i</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">++</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">)</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">		{</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#E5C07B">			tr</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">[</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">i</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">] </span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF"> max</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#24292E;--shiki-dark:#E5C07B">tr</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">[</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">i</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">], </span><span style="--shiki-light:#24292E;--shiki-dark:#E5C07B">a</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">[</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">i</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">]);</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">			int</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> p</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> i</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> +</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF"> lowbit</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">i</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">);</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">			if</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">p</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> &#x3C;=</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> n</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">) </span><span style="--shiki-light:#24292E;--shiki-dark:#E5C07B">tr</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">[</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">p</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">] </span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF"> max</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#24292E;--shiki-dark:#E5C07B">tr</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">[</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">p</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">], </span><span style="--shiki-light:#24292E;--shiki-dark:#E5C07B">tr</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">[</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">i</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">]);</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">		}</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">	}</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">	</span></span>
+<span data-line=""><span style="--shiki-light:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#7F848E;--shiki-dark-font-style:italic">	// 求原数组 [1,x] 的最大值</span></span>
+<span data-line=""><span style="--shiki-light:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#7F848E;--shiki-dark-font-style:italic">	// 时间复杂度：O(log(x))</span></span>
+<span data-line=""><span style="--shiki-light:#6F42C1;--shiki-dark:#E5C07B">	ll</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF"> getMax</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">int</span><span style="--shiki-light:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#E06C75;--shiki-dark-font-style:italic"> x</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">)</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">	{</span></span>
+<span data-line=""><span style="--shiki-light:#6F42C1;--shiki-dark:#E5C07B">		ll</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> ans</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> -</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">INF</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">		for</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(;</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">x</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">>=</span><span style="--shiki-light:#005CC5;--shiki-dark:#D19A66">1</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">x</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">-=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">lowbit</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">x</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">)) </span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">ans</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF"> max</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">ans</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">, </span><span style="--shiki-light:#24292E;--shiki-dark:#E5C07B">tr</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">[</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">x</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">]);</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">		return</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75"> ans</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">	}</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">	</span></span>
+<span data-line=""><span style="--shiki-light:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#7F848E;--shiki-dark-font-style:italic">	// 原数组位置 x 与 v 取最大值</span></span>
+<span data-line=""><span style="--shiki-light:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#7F848E;--shiki-dark-font-style:italic">	// 时间复杂度：O(log(n))</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">	void</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF"> Max</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">int</span><span style="--shiki-light:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#E06C75;--shiki-dark-font-style:italic"> x</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">,</span><span style="--shiki-light:#6F42C1;--shiki-dark:#E5C07B">ll</span><span style="--shiki-light:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#E06C75;--shiki-dark-font-style:italic"> v</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">)</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">	{</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">		for</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(;</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">x</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">&#x3C;=</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">n</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">;</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">x</span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">+=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">lowbit</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">x</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">)) </span><span style="--shiki-light:#24292E;--shiki-dark:#E5C07B">tr</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">[</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">x</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">] </span><span style="--shiki-light:#D73A49;--shiki-dark:#C678DD">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF"> max</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">(</span><span style="--shiki-light:#24292E;--shiki-dark:#E5C07B">tr</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">[</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">x</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">],</span><span style="--shiki-light:#24292E;--shiki-dark:#E06C75">v</span><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">);</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">	}</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#ABB2BF">};</span></span></code></pre></figure>
+                </article>
+            </div>
+        </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p data-i18n="thanks">Thanks for visiting!</p>
+            <p>
+                <a href="https://github.com/MCSheng-1/OwnWeb" target="_blank" rel="noopener noreferrer" data-i18n="footerSource">Source on GitHub</a>
+            </p>
+            <p>
+                <span data-i18n="footerCredit">Design adapted from</span>
+                <a href="https://lailai.one" target="_blank" rel="noopener noreferrer">lailai.one</a>
+                (<a href="../LICENSES/LAILAI0916-MIT.txt">MIT</a>)
+                <span class="footer-separator" aria-hidden="true">·</span>
+                <a href="../THIRD_PARTY_NOTICES.md" data-i18n="footerLicenses">Credits &amp; licenses</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

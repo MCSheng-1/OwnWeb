@@ -73,10 +73,46 @@ only to identify the linked profiles.
 - License: CC0 1.0 Universal
 - License copy: [LICENSES/SIMPLE-ICONS-CC0-1.0.txt](LICENSES/SIMPLE-ICONS-CC0-1.0.txt)
 
+## Blog rendering
+
+The blog is generated from MCSheng's own Markdown files by
+[`scripts/build-blog.mjs`](scripts/build-blog.mjs). The generated pages contain
+pre-rendered KaTeX markup and code token colors from Shiki. The build-time packages
+`unified`, `remark-*`, `rehype-*`, and `rehype-pretty-code` are not distributed as
+runtime libraries; their source and license information is available through the
+locked npm dependencies in [`package.json`](package.json) and `package-lock.json`.
+
+### KaTeX
+
+- Version: `0.19.6` (via `rehype-katex` during the build)
+- Source: <https://github.com/KaTeX/KaTeX>
+- Code and stylesheet license: MIT
+- Copyright: © 2013–2020 Khan Academy and other contributors
+- License copy: [LICENSES/KATEX-MIT.txt](LICENSES/KATEX-MIT.txt)
+- Font files: unmodified WOFF2, WOFF, and TTF files in [`assets/vendor/katex/fonts/`](assets/vendor/katex/fonts/)
+- Font license: SIL Open Font License, Version 1.1
+- Font license copy: [LICENSES/KATEX-FONTS-OFL-1.1.txt](LICENSES/KATEX-FONTS-OFL-1.1.txt)
+
+The generated article pages contain KaTeX's HTML and MathML output, with the
+`katex.min.css` stylesheet and fonts served locally.
+
+### Shiki
+
+- Version: `4.8.3` (build-time syntax highlighting)
+- Source: <https://github.com/shikijs/shiki>
+- License: MIT
+- Copyright: © 2021 Pine Wu; © 2023 Anthony Fu
+- License copy: [LICENSES/SHIKI-MIT.txt](LICENSES/SHIKI-MIT.txt)
+
+Shiki highlights the fenced `cpp` code blocks with its bundled `github-light`
+and `one-dark-pro` themes. The light page mode uses GitHub Light token colors;
+dark mode uses One Dark Pro token colors. The generated HTML carries the token
+colors inline; the surrounding traffic-light window chrome is site-authored CSS.
+
 ## Site-specific material
 
 The MCSheng wordmark/avatar illustration in [`assets/img/logo.svg`](assets/img/logo.svg), the
-page copy, the project description, and the original cppGame project remain MCSheng's own
-material. No license is granted here over that material, and the project as a whole is not
-relicensed under a single open-source license. Each third-party component remains available
-under the license listed above.
+page copy, the project description, the original cppGame project, and the blog posts in
+[`blog/posts/`](blog/posts/) remain MCSheng's own material. No license is granted here over
+that material, and the project as a whole is not relicensed under a single open-source
+license. Each third-party component remains available under the license listed above.
