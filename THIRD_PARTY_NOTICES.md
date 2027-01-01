@@ -29,7 +29,7 @@ The following design elements and implementation details were adapted or reused:
 
 Except for the unmodified theme stylesheet listed below, the page implementation was
 rewritten for plain HTML, CSS, and JavaScript. MCSheng's content mapping, section layout,
-responsive mobile menu, language handling, and custom illustration are site-specific
+responsive mobile menu, language handling, and avatar presentation are site-specific
 additions.
 
 ### @lailai0916/ui
@@ -112,8 +112,9 @@ colors inline; the surrounding traffic-light window chrome is site-authored CSS.
 
 ## Site-specific material
 
-The MCSheng wordmark/avatar illustration in [`assets/img/logo.svg`](assets/img/logo.svg), the
-page copy, the project description, the original cppGame project, and the blog posts in
-[`blog/posts/`](blog/posts/) remain MCSheng's own material. No license is granted here over
-that material, and the project as a whole is not relicensed under a single open-source
-license. Each third-party component remains available under the license listed above.
+The Gravatar avatar in [`assets/img/gravatar.png`](assets/img/gravatar.png), associated with
+MCSheng's contact email, the page copy, the project description, the original cppGame
+project, and the blog posts in [`blog/posts/`](blog/posts/) remain MCSheng's own material. No
+license is granted here over that material, and the project as a whole is not relicensed
+under a single open-source license. Each third-party component remains available under the
+license listed above.

@@ -346,7 +346,7 @@ function renderHead({ title, description, root = '../', katexCss = false }) {
     <meta name="author" content="${SITE_NAME}">
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" content="#ffffff">
-    <link rel="icon" href="${root}assets/img/logo.svg" type="image/svg+xml">
+    <link rel="icon" href="${root}assets/img/gravatar.png" type="image/png">
 
     <!-- Restore the saved appearance before the stylesheet paints. -->
     <script>
@@ -396,7 +396,7 @@ function renderHeader(root, activePage) {
             </button>
 
             <a class="brand" href="${root}index.html">
-                <img class="brand-logo" src="${root}assets/img/logo.svg" alt="" width="32" height="32">
+                <img class="brand-logo" src="${root}assets/img/gravatar.png" alt="" width="32" height="32">
                 <span data-i18n="brand">MCSheng's Home</span>
             </a>
 

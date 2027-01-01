@@ -11,7 +11,9 @@ My personal homepage and handwritten blog, built with HTML + CSS + JavaScript pl
 
 The visual framework is adapted from [lailai.one](https://github.com/lailai0916/lailai0916.github.io) under the MIT License. It uses a quiet, centered bento grid, a frosted navigation bar, color-coded shortcut cards, and a shared light/dark card language.
 
-Only the design framework was reused. All profile content, the `cppGame` project, links, copy, and the blue MCSheng mark are this site's own. Attribution and full third-party license texts are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and `LICENSES/`.
+Only the design framework was reused. All profile content, the `cppGame` project, links, copy, and MCSheng's own Gravatar avatar are this site's own. Attribution and full third-party license texts are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and `LICENSES/`.
+
+The avatar is stored locally from the Gravatar associated with `a1226_16@qq.com`.
 
 ## Features
 
@@ -23,7 +25,7 @@ Only the design framework was reused. All profile content, the `cppGame` project
 - Paginated blog list with at most 10 posts per page and lailai.one-style numbered controls
 - KaTeX math with both display and inline formulas, pre-rendered into accessible HTML and MathML
 - Traffic-light code windows, a copy button, and GitHub Light / One Dark Pro syntax themes
-- Self-hosted Inter font and a local SVG icon sprite, with no external image requests
+- Self-hosted Inter font, Gravatar avatar, and local SVG icon sprite, with no external image requests
 - Keyboard-friendly navigation, reduced-motion support, and a skip link
 
 ## Blog
@@ -47,7 +49,7 @@ Edit or add Markdown in `blog/posts/` (the filename must end in a unique numeric
 - `assets/js/site.js` — shared language/appearance controls plus homepage and copy-button interactions
 - `assets/vendor/laikit/theme.css` — MIT-licensed theme tokens from `@lailai0916/ui`
 - `assets/vendor/katex/` — KaTeX stylesheet and local fonts
-- `assets/fonts/`, `assets/icons.svg`, `assets/img/` — local fonts and artwork
+- `assets/fonts/`, `assets/icons.svg`, `assets/img/` — local fonts, icons, and the Gravatar avatar
 - `blog/posts/` — original Markdown sources; `blog/*.html` and `blog/page/*.html` — generated blog pages
 - `scripts/build-blog.mjs` — static blog generator
 - `package.json`, `package-lock.json` — pinned build dependencies
