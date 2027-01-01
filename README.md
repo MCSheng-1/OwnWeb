@@ -20,6 +20,7 @@ Only the design framework was reused. All profile content, the `cppGame` project
 - Responsive bento home, typewriter identity line, and live UTC+08:00 clock
 - Card-linked About and Works sections below the home screen, with profiles grouped under Where to Find Me
 - Local blog with 23 Markdown posts, rendered to static HTML at build time
+- Paginated blog list with at most 10 posts per page and lailai.one-style numbered controls
 - KaTeX math with both display and inline formulas, pre-rendered into accessible HTML and MathML
 - Traffic-light code windows, a copy button, and GitHub Light / One Dark Pro syntax themes
 - Self-hosted Inter font and a local SVG icon sprite, with no external image requests
@@ -27,7 +28,7 @@ Only the design framework was reused. All profile content, the `cppGame` project
 
 ## Blog
 
-All 23 source Markdown files are copied unchanged into `blog/posts/`. The generated pages are `blog/index.html` and one `blog/<id>.html` page per post.
+All 23 source Markdown files are copied unchanged into `blog/posts/`. The generated pages are `blog/index.html`, additional list pages under `blog/page/` (at most 10 posts per page), and one `blog/<id>.html` page per post.
 
 The builder uses remark/rehype, KaTeX, rehype-pretty-code, and Shiki. It is a local development step only: the deployed site is plain static HTML and does not need Node.js at runtime.
 
@@ -47,7 +48,7 @@ Edit or add Markdown in `blog/posts/` (the filename must end in a unique numeric
 - `assets/vendor/laikit/theme.css` — MIT-licensed theme tokens from `@lailai0916/ui`
 - `assets/vendor/katex/` — KaTeX stylesheet and local fonts
 - `assets/fonts/`, `assets/icons.svg`, `assets/img/` — local fonts and artwork
-- `blog/posts/` — original Markdown sources; `blog/*.html` — generated blog pages
+- `blog/posts/` — original Markdown sources; `blog/*.html` and `blog/page/*.html` — generated blog pages
 - `scripts/build-blog.mjs` — static blog generator
 - `package.json`, `package-lock.json` — pinned build dependencies
 - `THIRD_PARTY_NOTICES.md`, `LICENSES/` — attribution and license texts

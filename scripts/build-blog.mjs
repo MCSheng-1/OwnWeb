@@ -20,6 +20,7 @@ const KATEX_DESTINATION = path.join(ROOT, 'assets', 'vendor', 'katex');
 const SITE_NAME = 'MCSheng';
 const SOURCE_REPOSITORY = 'https://github.com/MCSheng-1/OwnWeb';
 const MAX_EXCERPT_LENGTH = 112;
+const POSTS_PER_PAGE = 10;
 
 const escapeHtml = (value) =>
   String(value).replace(
@@ -403,7 +404,7 @@ function renderHeader(root, activePage) {
                 <a class="nav-link" href="${root}index.html#about" data-i18n="navAbout">About</a>
                 <a class="nav-link" href="${root}index.html#works" data-i18n="navWorks">Works</a>
                 <a class="nav-link${isBlog ? ' is-active' : ''}"
-                   href="index.html"
+                   href="${root}blog/index.html"
                    data-i18n="navBlog"${
                      isBlog ? '\n                   aria-current="page"' : ''
                    }>Blog</a>
@@ -458,11 +459,55 @@ function renderTags(tags) {
     .join('')}</div>`;
 }
 
-function renderBlogIndex(posts) {
-  const cards = posts
+function blogIndexHref(root, page) {
+  return page === 1 ? `${root}blog/index.html` : `${root}blog/page/${page}.html`;
+}
+
+function renderPaginator(page, totalPages, root) {
+  if (totalPages <= 1) return '';
+
+  const mid = Math.min(Math.max(page, 2), totalPages - 1);
+  const pageNumbers = Array.from(new Set([1, mid - 1, mid, mid + 1, totalPages])).filter(
+    (number) => number >= 1 && number <= totalPages
+  );
+  const hasPrevious = page > 1;
+  const hasNext = page < totalPages;
+  const previous = hasPrevious
+    ? `<a class="blog-page-nav" href="${blogIndexHref(root, page - 1)}" aria-label="Previous" data-i18n-aria-label="paginationPrev">←</a>`
+    : `<span class="blog-page-nav blog-page-nav--disabled" aria-disabled="true" aria-label="Previous" data-i18n-aria-label="paginationPrev">←</span>`;
+  const next = hasNext
+    ? `<a class="blog-page-nav" href="${blogIndexHref(root, page + 1)}" aria-label="Next" data-i18n-aria-label="paginationNext">→</a>`
+    : `<span class="blog-page-nav blog-page-nav--disabled" aria-disabled="true" aria-label="Next" data-i18n-aria-label="paginationNext">→</span>`;
+  const items = pageNumbers
+    .map((number, index) => {
+      const showEllipsis = index > 0 && number - pageNumbers[index - 1] > 1;
+      const current =
+        number === page
+          ? `<span class="blog-page-number blog-page-number--active" aria-current="page">${number}</span>`
+          : `<a class="blog-page-number" href="${blogIndexHref(root, number)}">${number}</a>`;
+      const ellipsis = showEllipsis
+        ? `                            <li class="blog-page-ellipsis" aria-hidden="true">…</li>\n`
+        : '';
+      return `${ellipsis}                            <li>${current}</li>`;
+    })
+    .join('\n');
+
+  return `            <nav class="blog-pagination" aria-label="Pagination" data-i18n-aria-label="paginationLabel">
+                ${previous}
+                <ol class="blog-page-list">
+${items}
+                </ol>
+                ${next}
+            </nav>`;
+}
+
+function renderBlogIndex(posts, page, totalPages, root) {
+  const start = (page - 1) * POSTS_PER_PAGE;
+  const visiblePosts = posts.slice(start, start + POSTS_PER_PAGE);
+  const cards = visiblePosts
     .map(
       (post) => `            <article class="card blog-card" lang="zh-CN">
-                <a class="blog-card-link" href="${post.id}.html">
+                <a class="blog-card-link" href="${root}blog/${post.id}.html">
                     ${renderTags(post.tags)}
                     <h2 class="blog-card-title">${escapeHtml(post.title)}</h2>
                     <p class="blog-card-excerpt">${escapeHtml(post.excerpt)}</p>
@@ -480,7 +525,7 @@ function renderBlogIndex(posts) {
                     <h1 class="blog-title">
                         <span class="blog-title-icon" aria-hidden="true">
                             <svg class="icon" viewBox="0 0 24 24" focusable="false">
-                                <use href="../assets/icons.svg#icon-pen-line"></use>
+                                <use href="${root}assets/icons.svg#icon-pen-line"></use>
                             </svg>
                         </span>
                         <span data-i18n="blogTitle">Blog</span>
@@ -493,20 +538,23 @@ function renderBlogIndex(posts) {
             <div class="blog-grid">
 ${cards}
             </div>
+
+${renderPaginator(page, totalPages, root)}
         </main>`;
 
   return `${renderHead({
     title: 'Blog | MCSheng',
     description: 'Notes, solutions, and formula derivations by MCSheng.',
+    root,
   })}
 <body id="top" data-page="blog-index">
     <a class="skip-link" href="#main" data-i18n="skipToContent">Skip to content</a>
 
-${renderHeader('../', 'blog')}
+${renderHeader(root, 'blog')}
 
 ${main}
 
-${renderFooter('../')}
+${renderFooter(root)}
 </body>
 </html>
 `;
@@ -551,12 +599,34 @@ ${renderFooter('../')}
 `;
 }
 
-async function removeStaleGeneratedPages(ids) {
+async function removeStaleGeneratedPages(ids, totalPages) {
   const keep = new Set(['index.html', ...ids.map((id) => `${id}.html`)]);
   const existing = await fs.readdir(BLOG_DIR, { withFileTypes: true });
   for (const entry of existing) {
     if (!entry.isFile() || !/^\d+\.html$/.test(entry.name) || keep.has(entry.name)) continue;
     await fs.rm(path.join(BLOG_DIR, entry.name));
+  }
+
+  const pageDirectory = path.join(BLOG_DIR, 'page');
+  let pageEntries;
+  try {
+    pageEntries = await fs.readdir(pageDirectory, { withFileTypes: true });
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+  if (pageEntries) {
+    const keepPages = new Set(
+      Array.from({ length: Math.max(0, totalPages - 1) }, (_, index) => `${index + 2}.html`)
+    );
+    for (const entry of pageEntries) {
+      if (!entry.isFile() || !/^\d+\.html$/.test(entry.name) || keepPages.has(entry.name)) {
+        continue;
+      }
+      await fs.rm(path.join(pageDirectory, entry.name));
+    }
+    if ((await fs.readdir(pageDirectory)).length === 0) {
+      await fs.rm(pageDirectory, { recursive: true, force: true });
+    }
   }
 }
 
@@ -564,18 +634,37 @@ async function main() {
   await syncKatexAssets();
   const posts = await loadPosts();
   if (!posts.length) throw new Error('No Markdown posts found in blog/posts');
+  const totalPages = Math.max(1, Math.ceil(posts.length / POSTS_PER_PAGE));
 
-  await fs.writeFile(path.join(BLOG_DIR, 'index.html'), renderBlogIndex(posts), 'utf8');
+  await fs.writeFile(
+    path.join(BLOG_DIR, 'index.html'),
+    renderBlogIndex(posts, 1, totalPages, '../'),
+    'utf8'
+  );
+  if (totalPages > 1) {
+    const pageDirectory = path.join(BLOG_DIR, 'page');
+    await fs.mkdir(pageDirectory, { recursive: true });
+    for (let page = 2; page <= totalPages; page += 1) {
+      await fs.writeFile(
+        path.join(pageDirectory, `${page}.html`),
+        renderBlogIndex(posts, page, totalPages, '../../'),
+        'utf8'
+      );
+    }
+  }
   for (const post of posts) {
     await fs.writeFile(path.join(BLOG_DIR, `${post.id}.html`), renderPostPage(post), 'utf8');
   }
-  await removeStaleGeneratedPages(posts.map((post) => post.id));
+  await removeStaleGeneratedPages(
+    posts.map((post) => post.id),
+    totalPages
+  );
 
   const totalCode = posts.reduce((sum, post) => sum + post.stats.code, 0);
   const totalDisplayMath = posts.reduce((sum, post) => sum + post.stats.displayMath, 0);
   const totalInlineMath = posts.reduce((sum, post) => sum + post.stats.inlineMath, 0);
   console.log(
-    `Built ${posts.length} posts: ${totalCode} code blocks, ${totalDisplayMath} display formulas, ${totalInlineMath} inline formulas`
+    `Built ${posts.length} posts across ${totalPages} pages (up to ${POSTS_PER_PAGE} per page): ${totalCode} code blocks, ${totalDisplayMath} display formulas, ${totalInlineMath} inline formulas`
   );
   for (const post of posts) {
     console.log(

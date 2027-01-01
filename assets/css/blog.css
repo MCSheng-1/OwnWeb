@@ -209,6 +209,104 @@
   color: var(--lk-color-primary-label);
 }
 
+/* Pagination: transparent arrow and number controls borrowed from lailai.one. */
+
+.blog-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.blog-page-nav {
+  display: inline-flex;
+  align-items: center;
+  height: 2rem;
+  padding: 0 0.5rem;
+  border: none;
+  background: transparent;
+  color: var(--lk-color-emphasis-700);
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1;
+  text-decoration: none !important;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: color var(--lk-transition);
+}
+
+.blog-page-nav:hover {
+  color: var(--lk-color-primary-label);
+}
+
+.blog-page-nav--disabled {
+  color: var(--lk-color-emphasis-400);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.blog-page-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.blog-page-ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 2rem;
+  color: var(--lk-color-emphasis-500);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.blog-page-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.4rem;
+  border: none;
+  background: transparent;
+  color: var(--lk-color-emphasis-700);
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1;
+  text-decoration: none !important;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: color var(--lk-transition);
+}
+
+.blog-page-number:hover {
+  color: var(--lk-color-primary-label);
+}
+
+.blog-page-number--active {
+  color: var(--lk-color-primary);
+  font-weight: 600;
+}
+
+.blog-page-nav:focus-visible,
+.blog-page-number:focus-visible {
+  outline: none;
+  border-radius: 6px;
+  box-shadow: var(--lk-focus-ring);
+}
+
 /* Single article */
 
 .blog-article {

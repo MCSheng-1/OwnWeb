@@ -24,6 +24,7 @@ The following design elements and implementation details were adapted or reused:
 - the bento-grid home layout and its responsive breakpoints;
 - the frosted navigation bar, card hierarchy, badge treatment, accent colors, and typography scale;
 - the typewriter identity interaction and the idea of a live local-time row;
+- the blog pagination control, including its numbered-page, ellipsis, and previous/next arrow pattern;
 - the `@lailai0916/ui` design-system integration and theme tokens.
 
 Except for the unmodified theme stylesheet listed below, the page implementation was

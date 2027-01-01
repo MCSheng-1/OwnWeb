@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | MCSheng</title>
+    <meta id="metaDescription" name="description" content="Notes, solutions, and formula derivations by MCSheng.">
+    <meta name="author" content="MCSheng">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="../../assets/img/logo.svg" type="image/svg+xml">
+
+    <!-- Restore the saved appearance before the stylesheet paints. -->
+    <script>
+        (() => {
+            try {
+                const savedTheme = localStorage.getItem("theme");
+                const theme = savedTheme === "light" || savedTheme === "dark"
+                    ? savedTheme
+                    : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+                document.documentElement.dataset.theme = theme;
+                if (localStorage.getItem("lang") === "zh") {
+                    document.documentElement.lang = "zh-CN";
+                }
+            } catch {
+                // Storage may be unavailable; the default light English page still works.
+            }
+        })();
+    </script>
+
+    <link rel="preload" href="../../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/vendor/laikit/theme.css">
+    <link rel="stylesheet" href="../../assets/css/site.css">
+    <link rel="stylesheet" href="../../assets/css/blog.css">
+    <script src="../../assets/js/site.js" defer></script>
+</head>
+<body id="top" data-page="blog-index">
+    <a class="skip-link" href="#main" data-i18n="skipToContent">Skip to content</a>
+
+    <header class="site-header" id="siteHeader">
+        <nav class="nav" aria-label="Primary navigation" data-i18n-aria-label="navAriaLabel">
+            <button class="icon-button menu-button"
+                    id="menuButton"
+                    type="button"
+                    aria-controls="siteNav"
+                    aria-expanded="false"
+                    aria-label="Open navigation"
+                    title="Open navigation">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <use href="../../assets/icons.svg#icon-menu"></use>
+                </svg>
+            </button>
+
+            <a class="brand" href="../../index.html">
+                <img class="brand-logo" src="../../assets/img/logo.svg" alt="" width="32" height="32">
+                <span data-i18n="brand">MCSheng's Home</span>
+            </a>
+
+            <div class="nav-links" id="siteNav">
+                <a class="nav-link" href="../../index.html#about" data-i18n="navAbout">About</a>
+                <a class="nav-link" href="../../index.html#works" data-i18n="navWorks">Works</a>
+                <a class="nav-link is-active"
+                   href="../../blog/index.html"
+                   data-i18n="navBlog"
+                   aria-current="page">Blog</a>
+            </div>
+
+            <div class="nav-actions">
+                <button class="icon-button lang-button"
+                        id="langButton"
+                        type="button"
+                        aria-label="Switch language to Chinese"
+                        title="Switch language to Chinese">
+                    <span data-i18n="langButtonText">中文</span>
+                </button>
+                <button class="icon-button theme-button"
+                        id="themeButton"
+                        type="button"
+                        aria-label="Switch to dark mode"
+                        title="Switch to dark mode">
+                    <svg class="icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <use href="../../assets/icons.svg#icon-sun"></use>
+                    </svg>
+                    <svg class="icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <use href="../../assets/icons.svg#icon-moon"></use>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+        <main id="main" class="blog-main">
+            <header class="blog-hero">
+                <div class="blog-hero-copy">
+                    <h1 class="blog-title">
+                        <span class="blog-title-icon" aria-hidden="true">
+                            <svg class="icon" viewBox="0 0 24 24" focusable="false">
+                                <use href="../../assets/icons.svg#icon-pen-line"></use>
+                            </svg>
+                        </span>
+                        <span data-i18n="blogTitle">Blog</span>
+                    </h1>
+                    <p class="blog-subtitle" data-i18n="blogSubtitle">Notes, solutions, and formula derivations.</p>
+                </div>
+                <span class="blog-count"><strong>23</strong> <span data-i18n="blogPostsLabel">posts</span></span>
+            </header>
+
+            <div class="blog-grid">
+            <article class="card blog-card" lang="zh-CN">
+                <a class="blog-card-link" href="../../blog/23551122.html">
+                    <div class="blog-tags"><span class="blog-tag blog-tag--code">C++</span><span class="blog-tag blog-tag--contest">模拟赛</span></div>
+                    <h2 class="blog-card-title">2026.10.2 CSP-J模拟赛</h2>
+                    <p class="blog-card-excerpt">模拟赛赛后总结与题解记录。</p>
+                    <span class="blog-card-footer">
+                        <span class="blog-read-more"><span data-i18n="blogReadMore">Read post</span><span aria-hidden="true"> →</span></span>
+                    </span>
+                </a>
+            </article>
+            <article class="card blog-card" lang="zh-CN">
+                <a class="blog-card-link" href="../../blog/23551068.html">
+                    <div class="blog-tags"><span class="blog-tag blog-tag--code">C++</span><span class="blog-tag blog-tag--contest">模拟赛</span></div>
+                    <h2 class="blog-card-title">2026.10.3 CSP-J 2021</h2>
+                    <p class="blog-card-excerpt">模拟赛赛后总结与题解记录。</p>
+                    <span class="blog-card-footer">
+                        <span class="blog-read-more"><span data-i18n="blogReadMore">Read post</span><span aria-hidden="true"> →</span></span>
+                    </span>
+                </a>
+            </article>
+            <article class="card blog-card" lang="zh-CN">
+                <a class="blog-card-link" href="../../blog/23546555.html">
+                    <div class="blog-tags"><span class="blog-tag blog-tag--code">C++</span><span class="blog-tag blog-tag--math">数学</span><span class="blog-tag blog-tag--solution">题解</span></div>
+                    <h2 class="blog-card-title">题解：P14659 病毒传播</h2>
+                    <p class="blog-card-excerpt">这道题的暴力非常简单，每次按照操作执行即可，喜提 TLE （具体多少分我也不知道，我没写暴力） 我们发现当感染了病毒的人摘下口罩时，所有摘下口罩的人都会被传染。也就是说只要有一个病人摘下口罩，所有摘下口罩的人都被会被感染，真…</p>
+                    <span class="blog-card-footer">
+                        <span class="blog-read-more"><span data-i18n="blogReadMore">Read post</span><span aria-hidden="true"> →</span></span>
+                    </span>
+                </a>
+            </article>
+            </div>
+
+            <nav class="blog-pagination" aria-label="Pagination" data-i18n-aria-label="paginationLabel">
+                <a class="blog-page-nav" href="../../blog/page/2.html" aria-label="Previous" data-i18n-aria-label="paginationPrev">←</a>
+                <ol class="blog-page-list">
+                            <li><a class="blog-page-number" href="../../blog/index.html">1</a></li>
+                            <li><a class="blog-page-number" href="../../blog/page/2.html">2</a></li>
+                            <li><span class="blog-page-number blog-page-number--active" aria-current="page">3</span></li>
+                </ol>
+                <span class="blog-page-nav blog-page-nav--disabled" aria-disabled="true" aria-label="Next" data-i18n-aria-label="paginationNext">→</span>
+            </nav>
+        </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p data-i18n="thanks">Thanks for visiting!</p>
+            <p>
+                <a href="https://github.com/MCSheng-1/OwnWeb" target="_blank" rel="noopener noreferrer" data-i18n="footerSource">Source on GitHub</a>
+            </p>
+            <p>
+                <span data-i18n="footerCredit">Design adapted from</span>
+                <a href="https://lailai.one" target="_blank" rel="noopener noreferrer">lailai.one</a>
+                (<a href="../../LICENSES/LAILAI0916-MIT.txt">MIT</a>)
+                <span class="footer-separator" aria-hidden="true">·</span>
+                <a href="../../THIRD_PARTY_NOTICES.md" data-i18n="footerLicenses">Credits &amp; licenses</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
